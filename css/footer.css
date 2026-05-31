@@ -1,0 +1,58 @@
+footer {
+    background:
+        linear-gradient(180deg, rgba(26, 26, 46, 0.98), rgba(14, 17, 34, 1)),
+        var(--dark);
+    color: var(--light);
+    text-align: center;
+    padding: 40px 20px 30px;
+    border-top: 4px solid #000;
+    margin-top: auto;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 600;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    text-decoration: none;
+    color: var(--dark);
+    background: var(--white);
+    padding: 9px 20px;
+    border-radius: var(--radius-xl);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    font-weight: 800;
+    font-size: 0.88rem;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    transition: background var(--transition), color var(--transition),
+        transform var(--transition), box-shadow var(--transition);
+}
+
+.social-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.linkedin:hover {
+    background: #0077b5;
+    color: white;
+}
+
+.x-twitter:hover {
+    background: #000;
+    color: white;
+}
+
+.youtube:hover {
+    background: #ff0000;
+    color: white;
+}

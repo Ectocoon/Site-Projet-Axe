@@ -1,0 +1,82 @@
+.edit-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 60px auto;
+    background: var(--surface);
+    padding: 32px 28px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    animation: fadeUp 0.4s ease both;
+}
+
+.edit-container h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+.edit-container label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.edit-container input {
+    display: block;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.edit-container input:focus {
+    border-color: var(--pokemon-blue);
+    box-shadow: 0 0 0 3px rgba(59, 76, 202, 0.15);
+}
+
+.btn-save {
+    background: var(--pokemon-blue);
+    color: white;
+    padding: 11px 24px;
+    border: 2px solid #2a3a99;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-save:hover {
+    background: var(--pokemon-blue-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-save:active {
+    transform: translateY(0);
+}
+
+.btn-cancel {
+    color: var(--mid);
+    text-decoration: none;
+    margin-left: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color var(--transition);
+}
+
+.btn-cancel:hover {
+    color: var(--primary);
+}

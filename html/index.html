@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCollect - Accueil</title>
+    <link rel="stylesheet" href="../css/main.css?v=13">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="index.html">
+                <img src="../image/Logo Carte Pokemon.png" alt="logo tcg" class="logo-img">
+            </a>
+            <ul class="lg">
+                <li><a href="../php/api.php" class="nav-button">Cartes</a></li>
+                <li><a href="#booster-section" class="nav-button">Booster</a></li>
+                <li><a href="../php/collection.php" class="nav-button">Collection</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div id="burgerIcon" class="burger-icon">☰</div>
+                <div id="burgerMenu" class="burger-menu">
+                    <button id="darkModeBtn">Dark Mode</button>
+                    <a href="../php/login.php"><button>Log In</button></a>
+                    <a href="iot.html"><button>IOT</button></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="scroll">
+            <div class="images">
+                <img src="../image/banniere/banniere_mega_evolution.webp" alt="banniere" class="banniere">
+                <img src="../image/banniere/banniere-foudre-noire-flamme-blanche.webp" alt="banniere" class="banniere">
+                <img src="../image/banniere/banniere_revalites_destinees.webp" alt="banniere" class="banniere">
+                <img src="../image/banniere/banniere_aventures_ensemble.webp" alt="banniere" class="banniere">
+                <img src="../image/banniere/banniere_mega_evolution.webp" alt="" class="banniere" aria-hidden="true">
+                <img src="../image/banniere/banniere-foudre-noire-flamme-blanche.webp" alt="" class="banniere"
+                    aria-hidden="true">
+                <img src="../image/banniere/banniere_revalites_destinees.webp" alt="" class="banniere"
+                    aria-hidden="true">
+                <img src="../image/banniere/banniere_aventures_ensemble.webp" alt="" class="banniere"
+                    aria-hidden="true">
+            </div>
+        </div>
+
+        <section class="fondgris booster-section" id="booster-section">
+            <div class="news">
+                <h1>Ouvrir un booster</h1>
+            </div>
+            <div class="booster-pack" id="boosterPack">
+                <div class="booster-shine"></div>
+                <img src="../image/Logo Carte Pokemon.png" alt="Pokémon" class="booster-logo">
+                <span>PokéCollect</span>
+                <strong>Booster x4</strong>
+            </div>
+            <button class="open-booster-btn" id="openBoosterBtn">Ouvrir le booster</button>
+            <p class="booster-message" id="boosterMessage"></p>
+            <div class="booster-results" id="boosterResults"></div>
+
+        </section>
+
+        <section class="centre">
+            <div class="container-inventaire">
+                <img src="../image/inventaire_site_pokemon.jpg" alt="inventaire" class="inventaire">
+                <a href="../php/collection.php" class="btn-overlay-link">
+                    <button class="buttoncarte">Collection</button>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <div class="float-btn">
+        <div class="float-menu" id="floatMenu">
+            <h3>Proposer un échange</h3>
+            <input type="text" id="exchangePseudo" placeholder="Pseudo du membre">
+            <input type="text" id="exchangeOffer" placeholder="Carte proposée">
+            <input type="text" id="exchangeWant" placeholder="Carte voulue">
+            <button class="float-menu-submit" onclick="submitExchange()">Envoyer la proposition</button>
+        </div>
+        <button class="float-btn-trigger" id="floatTrigger" onclick="toggleFloatMenu()">🔄</button>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/lucas-decret-7143a1334/" class="social-btn linkedin">LinkedIn</a>
+            <a href="https://x.com/PokemonFrance" class="social-btn x-twitter">X</a>
+            <a href="https://www.youtube.com/@PokemonOfficielFR" class="social-btn youtube">YouTube</a>
+        </div>
+        <p>&copy; 2026 PokéCollect</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        const openBoosterBtn = document.getElementById('openBoosterBtn');
+        const boosterResults = document.getElementById('boosterResults');
+        const boosterMessage = document.getElementById('boosterMessage');
+
+        openBoosterBtn.addEventListener('click', async function () {
+            openBoosterBtn.disabled = true;
+            boosterMessage.textContent = 'Ouverture du booster...';
+            boosterResults.innerHTML = '';
+
+            try {
+                const response = await fetch('../php/open_booster.php', { method: 'POST' });
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || 'Impossible d ouvrir le booster.');
+                }
+
+                boosterMessage.textContent = 'Ces 4 cartes ont été ajoutées à ta collection.';
+                boosterResults.innerHTML = data.cards.map(card => `
+                    <article class="booster-card">
+                        <img src="${card.image_url}" alt="${card.name}">
+                        <h2>${card.name}</h2>
+                        <p>${card.hp ? `${card.hp} HP` : ''}${card.hp && card.type ? ' - ' : ''}${card.type}</p>
+                    </article>
+                `).join('');
+            } catch (error) {
+                boosterMessage.textContent = error.message || 'Erreur pendant l ouverture du booster.';
+            } finally {
+                openBoosterBtn.disabled = false;
+            }
+        });
+
+        function toggleFloatMenu() {
+            document.getElementById('floatMenu').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function (e) {
+            const btn = document.querySelector('.float-btn');
+            if (!btn.contains(e.target)) {
+                document.getElementById('floatMenu').classList.remove('open');
+            }
+        });
+
+        function submitExchange() {
+            const pseudo = document.getElementById('exchangePseudo').value.trim();
+            const offer = document.getElementById('exchangeOffer').value.trim();
+            const want = document.getElementById('exchangeWant').value.trim();
+
+            if (!pseudo || !offer || !want) {
+                alert('Merci de remplir tous les champs.');
+                return;
+            }
+
+            alert(`Échange proposé à ${pseudo} !\nTu proposes : ${offer}\nTu veux : ${want}`);
+
+            document.getElementById('exchangePseudo').value = '';
+            document.getElementById('exchangeOffer').value = '';
+            document.getElementById('exchangeWant').value = '';
+            document.getElementById('floatMenu').classList.remove('open');
+        }
+    </script>
+</body>
+
+</html>

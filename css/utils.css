@@ -1,0 +1,162 @@
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+@keyframes softPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(230, 57, 70, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+    }
+}
+
+
+@keyframes cardGlow {
+    0% {
+        box-shadow: var(--shadow-md);
+    }
+
+    50% {
+        box-shadow: 0 8px 30px rgba(255, 222, 0, 0.45);
+    }
+
+    100% {
+        box-shadow: var(--shadow-md);
+    }
+}
+
+
+@keyframes blink {
+
+    0%,
+    100% {
+        background: #ff4d4d;
+        box-shadow: 0 0 0px transparent;
+    }
+
+    50% {
+        background: #ff0000;
+        box-shadow: 0 0 10px #ff0000;
+    }
+}
+
+body.dark-mode {
+    background-color: #101426 !important;
+    color: #f4f6ff !important;
+    --surface: #1b2036;
+    --surface-2: #272d46;
+    --page-bg: #101426;
+    --light: #f4f6ff;
+    --dark: #e0e0e0;
+    --mid: #b9c1d6;
+    --text: #f4f6ff;
+    --muted: #b9c1d6;
+    --border: #4b5578;
+    --card-border: #59648a;
+    --gray-bg: #151a30;
+    --soft-ring: rgba(255, 222, 0, 0.12);
+}
+
+
+.dark-mode nav {
+    background: #151d36;
+    border-bottom-color: #000;
+}
+
+.dark-mode .fondgris {
+    background: var(--surface-2);
+}
+
+.dark-mode .news h1 {
+    background: var(--surface);
+    color: var(--light);
+    border-color: var(--border);
+}
+
+.dark-mode .pokemon-card {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--light);
+}
+
+.dark-mode .admin-panel {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dark-mode .edit-container {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dark-mode footer {
+    background: #11162a;
+    border-top-color: #000;
+}
+
+.dark-mode .social-btn {
+    background: var(--surface);
+    color: var(--light);
+    border-color: var(--border);
+}
+
+.dark-mode .burger-menu {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.dark-mode .burger-menu button {
+    background: var(--surface-2);
+    color: var(--light);
+    border-color: var(--border);
+}
